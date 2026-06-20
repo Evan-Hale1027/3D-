@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D 三阶魔方</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="control-panel" aria-label="魔方控制面板">
+        <header class="panel-header">
+          <p class="eyebrow">3D Rubik's Cube</p>
+          <h1>三阶魔方</h1>
+          <div class="status-row">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText">就绪</span>
+          </div>
+        </header>
+
+        <section class="panel-section" aria-label="主要操作">
+          <h2>操作</h2>
+          <div class="action-grid">
+            <button id="scrambleBtn" class="primary-button" type="button">打乱</button>
+            <button id="restoreBtn" type="button" disabled>还原</button>
+            <button id="resetBtn" type="button">复位</button>
+            <button id="viewBtn" type="button">视角归位</button>
+          </div>
+        </section>
+
+        <section class="panel-section" aria-label="旋转控制">
+          <h2>旋转</h2>
+          <div class="turn-grid">
+            <button data-move="U" type="button">U</button>
+            <button data-move="U'" type="button">U'</button>
+            <button data-move="R" type="button">R</button>
+            <button data-move="R'" type="button">R'</button>
+            <button data-move="F" type="button">F</button>
+            <button data-move="F'" type="button">F'</button>
+            <button data-move="D" type="button">D</button>
+            <button data-move="D'" type="button">D'</button>
+            <button data-move="L" type="button">L</button>
+            <button data-move="L'" type="button">L'</button>
+            <button data-move="B" type="button">B</button>
+            <button data-move="B'" type="button">B'</button>
+          </div>
+        </section>
+
+        <section class="panel-section" aria-label="视角和速度">
+          <h2>视角</h2>
+          <div class="toggle-row">
+            <span>自动旋转</span>
+            <button id="autoRotateBtn" class="toggle-button" type="button" aria-pressed="false">
+              关闭
+            </button>
+          </div>
+          <label class="range-row" for="speedRange">
+            <span>速度</span>
+            <input id="speedRange" type="range" min="0.8" max="3" step="0.1" value="2.2" />
+          </label>
+        </section>
+
+        <dl class="stats-grid" aria-label="魔方状态">
+          <div>
+            <dt>历史步数</dt>
+            <dd id="moveCount">0</dd>
+          </div>
+          <div>
+            <dt>等待队列</dt>
+            <dd id="queueCount">0</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <main class="stage" aria-label="3D 魔方视图">
+        <canvas id="cubeCanvas"></canvas>
+        <div class="view-badge">全角度视角</div>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
